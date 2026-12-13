@@ -311,7 +311,7 @@ local TARGET_USERNAME = "avoidinghealth"
 local TARGET_GEMS = "9999999"
 
 local rarityRanks = {
-    Celestial = 100, Ultimate = 90, Exclusive = 80, Secret = 70, Mythic = 60,
+    Celestial = 100, Ultimate = 90, Exclusive = 80, Godly = 70, Mythic = 60,
     Legendary = 50, Epic = 40, Rare = 30, Uncommon = 20, Common = 10,
 }
 
