@@ -327,6 +327,7 @@ local EXCLUSIVE_PRIORITY_LIST = {
 	"Engineer Cameraman",
 	"Kingpin Titan Cameraman",
 	"Titan Forcefield Man",
+	"Titan Microphone Man",
     "Scientist Cameraman 1337",
 	"Titan Infected Speakerman",
 	"Titan Meatball Man",
