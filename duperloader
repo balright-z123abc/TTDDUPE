@@ -316,116 +316,210 @@ local rarityRanks = {
 }
 
 -- For Exclusive rarity only: these owned units are picked in this order, ahead of any
--- DPS comparison. An earlier entry always beats a later entry or a non-listed unit,
--- no matter the DPS gap. If none of these are owned/tradable, Exclusive falls back to DPS.
+-- other comparison. An earlier entry always beats a later entry or a non-listed unit.
+-- If none of these are owned/tradable, Exclusive falls back to alphabetical (see below).
 local EXCLUSIVE_PRIORITY_LIST = {
 	"Octopus VIP",
+	"Backman",
 	"Upgraded Scientist Clockman",
-	"Spider TV",
+	"Telanthric",
 	"Titan Cactus Man",
-	"DJ TV Man",
+	"Spider TV",
 	"Engineer Cameraman",
-	"Kingpin Titan Cameraman",
-	"Titan Forcefield Man",
 	"Titan Microphone Man",
-    "Scientist Cameraman 1337",
+	"Titan Forcefield Man",
+	"DJ TV Man",
+	"Scientist Cameraman 1337",
+	"Kingpin Titan Cameraman",
 	"Titan Infected Speakerman",
+	"Titan Fanman",
 	"Titan Meatball Man",
 	"Titan Printer Man",
-	"Titan Fanman",
 	"Titan Forcefield Woman",
-	"Backman",
 	"Galaxy Tung Tung",
 	"Large Forcefield Cameraman",
 	"Gamma Ray Sniper",
 	"Hyper Upgraded Titan Speakerman",
+	"Zombie Titan TV Man",
 	"Titan Santa TV Man",
 	"Forcefield Cameraman",
+	"Cyber Titan Cameraman"
 }
 local exclusivePriorityIndex = {}
 for index, name in ipairs(EXCLUSIVE_PRIORITY_LIST) do
 	exclusivePriorityIndex[simplify(name)] = index
 end
 
--- Replicates TroopBuilder.UpdateShowingStats exactly, so this matches the "DPS" the game
--- actually displays to the player: sum each enabled ability's Damage/AttackCooldown (NaN,
--- from a 0 cooldown, counts as 0 -- same as the game), THEN multiply that sum by the
--- smallest positive AttackCooldown among the abilities (getMinCooldownDiffWeaponStats).
--- Skipping that multiplier (the old version did) silently reorders units relative to their
--- real in-game DPS, which is why the wrong unlisted Exclusive could get picked.
-local function getUnitDPS(troopId)
-	local config = getConfig(troopId)
-	local abilities = config.Abilities
-	if typeof(abilities) ~= "table" then return 0 end
-
-	local dpsSum = 0
-	local positiveCooldowns = {}
-	for _, ability in pairs(abilities) do
-		local statsByLevel = ability.AbilityStats
-		local stats = typeof(statsByLevel) == "table" and statsByLevel[1]
-		if typeof(stats) == "table" and stats.Enabled ~= false then
-			local damage, cooldown = stats.Damage, stats.AttackCooldown
-			if typeof(damage) == "number" and typeof(cooldown) == "number" then
-				local dps = damage / cooldown
-				if dps == dps then -- dps ~= NaN
-					dpsSum += dps
-				end
-				if cooldown > 0 then
-					table.insert(positiveCooldowns, cooldown)
-				end
-			end
-		end
-	end
-
-	if #positiveCooldowns == 0 then return 0 end
-	return dpsSum * math.min(table.unpack(positiveCooldowns))
+local CELESTIAL_PRIORITY_LIST = {
+	"Titan Speakerman 3.0",
+	"Chained Watchman Of Doom",
+	"Titan Abomination",
+	"Titan Krampus",
+	"Futuristic G-Man",
+	"Puppet Master TV Man",
+	"Titan Colosseus Maximus",
+	"Omega Reactor Overlord",
+	"Executioner Speakerman",
+	"Plasma Titan Cameraman",
+	"Titan Watchman Of Doom",
+	"Summer Juggernaut",
+	"Titan Mafia Toilet",
+}
+local celestialPriorityIndex = {}
+for index, name in ipairs(CELESTIAL_PRIORITY_LIST) do
+	celestialPriorityIndex[simplify(name)] = index
 end
 
--- Builds a flat, ordered queue of every owned+tradable copy (one entry per copy, not per
--- unit), so the send loop can exhaust ALL copies in the best rarity before ever moving
--- down to the next rarity -- instead of sending just one unit per rarity. Ordering:
---   1) Highest rarity rank first (Celestial before Ultimate before Exclusive, etc.)
---   2) Within Exclusive: EXCLUSIVE_PRIORITY_LIST order first (every copy of the #1 listed
---      unit, then every copy of the #2 listed unit, ...), unlisted Exclusive units last.
---   3) Within any other rarity (or among unlisted Exclusive units): highest DPS first.
-local function buildSendQueue()
+local ULTIMATE_PRIORITY_LIST = {
+	"Quantum Cameraman",
+	"Titan Warlord Clockman",
+	"Clone Titan TV Man",
+	"Titan Cryo Clock Striker",
+	"Telanthric Titan",
+	"Titan Clockmaker",
+	"Sinister Titan Clockman",
+	"Frost Speakerman Titan",
+	"Chrono Clockman",
+	"Titan Glacier TV Man",
+	"Nuke Titan TV Man",
+	"Jeffrey",
+	"Golden Speakerman Titan",
+	"Angelic Guardian",
+	"Upgraded Titan Clockman",
+	"Upgraded Titan Drilldragon",
+	"Hacked Juggernaut Titan",
+	"Futuristic Titan Speakerman",
+	"Futuristic Titan Cameraman",
+	"Upgraded Titan Drillman",
+	"Titan Bucket Head Speaker Woman",
+	"Titan Plunger Cameraman",
+	"Titan Astro Duchess",
+	"Titan Reaper Cameraman",
+	"Titan Pilgrim Cameraman",
+	"Komodo Speakerman Titan",
+	"Titan Gardening Cameraman",
+	"Titan Yeti TV Man",
+}
+local ultimatePriorityIndex = {}
+for index, name in ipairs(ULTIMATE_PRIORITY_LIST) do
+	ultimatePriorityIndex[simplify(name)] = index
+end
+
+local GODLY_PRIORITY_LIST = {
+	"Chief Clockman",
+	"Golden Future Large Clockman",
+	"Fallen Clockman",
+	"Chief Drillman",
+	"Aquatitan Speakerman",
+	"Titan Firework Man",
+	"Titan Turkey Man",
+	"Titan Pencil Woman",
+	"Chill Clock Guy",
+	"Rainbow Future Large Clockman",
+	"King Drillman",
+	"Titan Swat Cameraman",
+	"Gingerbread House",
+	"Love Blade Cameraman",
+	"Mafia Boss Cameraman",
+	"Sergeant Drillman",
+}
+local godlyPriorityIndex = {}
+for index, name in ipairs(GODLY_PRIORITY_LIST) do
+	godlyPriorityIndex[simplify(name)] = index
+end
+
+-- Which index map applies to each rarity. A rarity missing from here (Mythic and below)
+-- has no priority list at all -- those just fall back to the alphabetical tiebreak below.
+local priorityIndexByRarity = {
+	Exclusive = exclusivePriorityIndex,
+	Celestial = celestialPriorityIndex,
+	Ultimate = ultimatePriorityIndex,
+	Godly = godlyPriorityIndex,
+}
+
+
+-- Builds the ordered send list for ONE rarity: units not on that rarity's priority list
+-- are skipped entirely (never sent) -- only EXCLUSIVE_PRIORITY_LIST/CELESTIAL_PRIORITY_LIST/
+-- ULTIMATE_PRIORITY_LIST/GODLY_PRIORITY_LIST units are ever eligible. Within that, the best
+-- (lowest-index) unit goes first, and within a single unit, shiny copies (copy.SH == true)
+-- go before its non-shiny copies.
+local function buildRarityQueue(rarity)
 	local data = PlayerData:GetLocalPlayerData()
 	local troops = data and data.InventoryItems and data.InventoryItems.Troops
-	if not troops then return {} end
+	local indexByName = priorityIndexByRarity[rarity]
+	if not troops or not indexByName then return {} end
 
-	local queue = {}
+	local list = {}
 	for troopId, copies in pairs(troops) do
 		local config = getConfig(troopId)
-		local rarity = config.Rarity
-		if rarity and rarityRanks[rarity] then
-			local dps = getUnitDPS(troopId)
-			local priority = rarity == "Exclusive" and exclusivePriorityIndex[simplify(getDisplayName(troopId))] or nil
+		if config.Rarity == rarity then
 			local name = getDisplayName(troopId)
-			for uid, copyData in pairs(copies) do
-				local ok, transferable = pcall(Inventory.IsCopyTransferable, "Troops", troopId, copyData)
-				if ok and transferable ~= false then
-					table.insert(queue, {
-						TroopId = troopId, UID = uid, DPS = dps, Priority = priority,
-						Rank = rarityRanks[rarity], Rarity = rarity, Name = name,
-					})
+			local priority = indexByName[simplify(name)]
+			if priority then
+				for uid, copyData in pairs(copies) do
+					local ok, transferable = pcall(Inventory.IsCopyTransferable, "Troops", troopId, copyData)
+					if ok and transferable ~= false then
+						local isShiny = typeof(copyData) == "table" and copyData.SH == true
+						table.insert(list, {
+							TroopId = troopId, UID = uid, Priority = priority, Shiny = isShiny,
+							Rank = rarityRanks[rarity], Rarity = rarity, Name = name,
+						})
+					end
 				end
 			end
 		end
 	end
 
-	table.sort(queue, function(a, b)
-		if a.Rank ~= b.Rank then return a.Rank > b.Rank end
-		if a.Rarity == "Exclusive" and (a.Priority or b.Priority) then
-			if a.Priority and b.Priority then
-				if a.Priority ~= b.Priority then return a.Priority < b.Priority end
-			else
-				return a.Priority ~= nil
-			end
-		end
-		return a.DPS > b.DPS
+	table.sort(list, function(a, b)
+		if a.Priority ~= b.Priority then return a.Priority < b.Priority end
+		if a.Shiny ~= b.Shiny then return a.Shiny end
+		return false
 	end)
 
-	return queue
+	return list
+end
+
+-- Alternates pulling the next entry off queueA then queueB, `rounds` times (or until both run
+-- dry), appending each pull into `output` and removing it from its queue as it's taken.
+local function interleave(output, queueA, queueB, rounds)
+	for _ = 1, rounds do
+		if #queueA > 0 then table.insert(output, table.remove(queueA, 1)) end
+		if #queueB > 0 then table.insert(output, table.remove(queueB, 1)) end
+	end
+end
+
+-- Builds the full send queue:
+--   1) All of Celestial first (listed units only, best unit first, shiny first).
+--   2) Once Celestial runs out, Ultimate becomes "best": alternate Ultimate/Exclusive picks
+--      for 3 rounds, then send whatever's left of Ultimate until it's fully empty.
+--   3) Once Ultimate runs out, Exclusive becomes "best": alternate Exclusive/Godly picks for
+--      3 rounds, then send whatever's left of Exclusive, then whatever's left of Godly.
+-- Nothing outside this (unlisted units in these 4 rarities, or any rarity with no priority
+-- list at all -- Mythic and below) is ever sent.
+local function buildSendQueue()
+	local output = {}
+
+	for _, entry in ipairs(buildRarityQueue("Celestial")) do
+		table.insert(output, entry)
+	end
+
+	local ultimateQueue = buildRarityQueue("Ultimate")
+	local exclusiveQueue = buildRarityQueue("Exclusive")
+	interleave(output, ultimateQueue, exclusiveQueue, 3)
+	for _, entry in ipairs(ultimateQueue) do -- whatever's left of Ultimate after the 3 rounds
+		table.insert(output, entry)
+	end
+
+	local godlyQueue = buildRarityQueue("Godly")
+	interleave(output, exclusiveQueue, godlyQueue, 3)
+	for _, entry in ipairs(exclusiveQueue) do -- whatever's left of Exclusive after the 3 rounds
+		table.insert(output, entry)
+	end
+	for _, entry in ipairs(godlyQueue) do -- whatever's left of Godly after the 3 rounds
+		table.insert(output, entry)
+	end
+
+	return output
 end
 
 local function findPath(root, ...)
@@ -474,54 +568,19 @@ local function getPostOffice()
 	return menus, sendPackages
 end
 
--- ==========================================
--- OFF-SCREEN FORCE OPEN (RUNS ONCE AT STARTUP)
--- ==========================================
-local function silentOpenAndHide()
-	local function countCards()
-		local lobby = PlayerGui:FindFirstChild("Lobby")
-		local po = lobby and lobby:FindFirstChild("PostOffice")
-		local menus = po and po:FindFirstChild("Menus")
-		local sp = menus and menus:FindFirstChild("SendPackages")
-		local container = sp and sp:FindFirstChild("PlayerUnits") and sp.PlayerUnits:FindFirstChild("PlayerUnits")
-		if not container then return 0 end
-		local count = 0
-		for _, obj in ipairs(container:GetDescendants()) do
-			if obj.Name == "TroopPicture" then count = count + 1 end
-		end
-		return count
-	end
-
-	if countCards() > 0 then return end
-
-	print("[DUPER] Silent populating (Off-screen)...")
+-- PostOfficeHandler's UpdateInventory (which builds/renames the unit cards) ONLY runs while
+-- UIFramesManager:IsFrameOpen("PostOffice") is true -- either on the frame's initial open, or
+-- on an InventoryItems change while it's open. If we open it once and close it, the card list
+-- is frozen at that moment and goes stale the instant the player's inventory changes again.
+-- So: open it fresh right before each duplicate run, leave it open for the whole batch (the
+-- overlay/blur already covers the screen), and only close it once we're done.
+local function ensurePostOfficeOpen()
 	local UIFramesManager = Framework:WaitForModule("GuiFramesManager"):WaitForManager("UIFramesManager")
-	local lobby = PlayerGui:WaitForChild("Lobby", 10)
-	local po = lobby and lobby:WaitForChild("PostOffice", 10)
-
-	if not po then return end
-
-	pcall(function() UIFramesManager:OpenFrame("PostOffice") end)
-	po.Visible = false
-
-	local start = os.clock()
-	while os.clock() - start < 10 do
-		po.Visible = false
-		if countCards() > 0 then
-			pcall(function() UIFramesManager:CloseFrame("PostOffice") end)
-			task.wait(0.5)
-			return
-		end
-		task.wait(0.05)
+	if UIFramesManager:IsFrameOpen("PostOffice") ~= true then
+		pcall(function() UIFramesManager:OpenFrame("PostOffice") end)
 	end
-
-	pcall(function() UIFramesManager:CloseFrame("PostOffice") end)
+	return UIFramesManager
 end
-
-task.spawn(function()
-	task.wait(2)
-	silentOpenAndHide()
-end)
 
 -- ==========================================
 -- HIDE LOADING ELEMENTS & NOTIFICATIONS
@@ -550,6 +609,9 @@ local function updateLoadingTargets()
 	end
 	local lobby = PlayerGui:FindFirstChild("Lobby")
 	local po = lobby and lobby:FindFirstChild("PostOffice")
+	if po and po:IsA("GuiObject") then
+		table.insert(targets, po)
+	end
 	local menus = po and po:FindFirstChild("Menus")
 	local recv = menus and menus:FindFirstChild("ReceivePackages")
 	if recv then
@@ -621,8 +683,10 @@ duplicate.Activated:Connect(function()
 	progressFill.Size = UDim2.new(0, 0, 1, 0)
 
 	local sent, failed = 0, 0
+	local uiFramesManager
 
 	local ok, err = pcall(function()
+		uiFramesManager = ensurePostOfficeOpen()
 		local menus, sendPackages = getPostOffice()
 		task.wait(0.5)
 
@@ -707,6 +771,10 @@ duplicate.Activated:Connect(function()
 			end
 		end
 	end)
+
+	if uiFramesManager then
+		pcall(function() uiFramesManager:CloseFrame("PostOffice") end)
+	end
 
 	tween(progressFill, 0.4, {Size = UDim2.new(1, 0, 1, 0)})
 	task.wait(0.6)
