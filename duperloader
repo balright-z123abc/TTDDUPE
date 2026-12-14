@@ -333,9 +333,11 @@ local EXCLUSIVE_PRIORITY_LIST = {
 	"Titan Printer Man",
 	"Titan Fanman",
 	"Titan Forcefield Woman",
+	"Backman",
 	"Galaxy Tung Tung",
-	"Hyper Upgraded Titan Speakerman",
 	"Large Forcefield Cameraman",
+	"Gamma Ray Sniper",
+	"Hyper Upgraded Titan Speakerman",
 	"Titan Santa TV Man",
 	"Forcefield Cameraman",
 }
