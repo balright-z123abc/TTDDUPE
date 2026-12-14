@@ -16,7 +16,7 @@ if oldGui then oldGui:Destroy() end
 
 local Framework = require(ReplicatedStorage:WaitForChild("MultiboxFramework"))
 task.spawn(function()
-    while not Framework.Loaded do task.wait() end
+	while not Framework.Loaded do task.wait() end
 end)
 local PlayerData = Framework:WaitForModule("PlrDataHandler")
 local Inventory = Framework:WaitForModule("Inventory")
@@ -28,53 +28,53 @@ local WHITE = Color3.fromRGB(255,255,255)
 local GREY = Color3.fromRGB(160,160,160)
 
 local function tween(object,time,properties,style,direction)
-    local info = TweenInfo.new(time, style or Enum.EasingStyle.Quint, direction or Enum.EasingDirection.Out)
-    local animation = TweenService:Create(object,info,properties)
-    animation:Play()
-    return animation
+	local info = TweenInfo.new(time, style or Enum.EasingStyle.Quint, direction or Enum.EasingDirection.Out)
+	local animation = TweenService:Create(object,info,properties)
+	animation:Play()
+	return animation
 end
 
 local function corner(object,radius)
-    local c = Instance.new("UICorner")
-    c.CornerRadius = UDim.new(0,radius)
-    c.Parent = object
-    return c
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0,radius)
+	c.Parent = object
+	return c
 end
 
 local function outline(object,color,thickness,transparency)
-    local s = Instance.new("UIStroke")
-    s.Color = color
-    s.Thickness = thickness
-    s.Transparency = transparency or 0
-    s.Parent = object
-    return s
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Thickness = thickness
+	s.Transparency = transparency or 0
+	s.Parent = object
+	return s
 end
 
 local function make(className, parent, x, y, w, h, props)
-    local object = Instance.new(className)
-    object.Position = UDim2.fromOffset(x, y)
-    object.Size = UDim2.fromOffset(w, h)
-    object.BorderSizePixel = 0
-    object.BackgroundColor3 = PANEL
-    if object:IsA("TextLabel") or object:IsA("TextButton") or object:IsA("TextBox") then
-        object.TextColor3 = WHITE
-        object.Font = Enum.Font.GothamBold
-        object.TextSize = 12
-        if not object:IsA("TextButton") then
-            object.TextXAlignment = Enum.TextXAlignment.Left
-        end
-    end
-    for key, value in props or {} do object[key] = value end
-    object.Parent = parent
-    Instance.new("UICorner", object).CornerRadius = UDim.new(0, 9)
-    return object
+	local object = Instance.new(className)
+	object.Position = UDim2.fromOffset(x, y)
+	object.Size = UDim2.fromOffset(w, h)
+	object.BorderSizePixel = 0
+	object.BackgroundColor3 = PANEL
+	if object:IsA("TextLabel") or object:IsA("TextButton") or object:IsA("TextBox") then
+		object.TextColor3 = WHITE
+		object.Font = Enum.Font.GothamBold
+		object.TextSize = 12
+		if not object:IsA("TextButton") then
+			object.TextXAlignment = Enum.TextXAlignment.Left
+		end
+	end
+	for key, value in props or {} do object[key] = value end
+	object.Parent = parent
+	Instance.new("UICorner", object).CornerRadius = UDim.new(0, 9)
+	return object
 end
 
 local function label(parent, x, y, w, h, text, props)
-    local object = make("TextLabel", parent, x, y, w, h, props)
-    object.BackgroundTransparency = 1
-    object.Text = text
-    return object
+	local object = make("TextLabel", parent, x, y, w, h, props)
+	object.BackgroundTransparency = 1
+	object.Text = text
+	return object
 end
 
 -- ==========================================
@@ -105,12 +105,12 @@ divider.Parent = main
 
 label(main, 20, 76, 350, 18, "SEARCH UNIT")
 local input = make("TextBox", main, 18, 98, 354, 40, {
-    PlaceholderText = "  Enter unit name, then press Enter",
-    PlaceholderColor3 = GREY,
-    Text = "",
-    ClearTextOnFocus = false,
-    Font = Enum.Font.Gotham,
-    TextSize = 13,
+	PlaceholderText = "  Enter unit name, then press Enter",
+	PlaceholderColor3 = GREY,
+	Text = "",
+	ClearTextOnFocus = false,
+	Font = Enum.Font.Gotham,
+	TextSize = 13,
 })
 
 label(main, 20, 150, 200, 18, "UNIT PREVIEW")
@@ -119,9 +119,9 @@ local nextButton = make("TextButton", main, 344, 146, 28, 24, { Text = ">" })
 
 local box = make("Frame", main, 18, 176, 354, 110, { BackgroundColor3 = DARK })
 local previewImage = make("ImageLabel", box, 8, 8, 94, 94, {
-    BackgroundColor3 = BLACK,
-    Image = "",
-    ScaleType = Enum.ScaleType.Fit,
+	BackgroundColor3 = BLACK,
+	Image = "",
+	ScaleType = Enum.ScaleType.Fit,
 })
 corner(previewImage, 9)
 local previewName = label(box, 114, 12, 232, 22, "No unit selected", { TextSize = 14, TextTruncate = Enum.TextTruncate.AtEnd })
@@ -129,16 +129,16 @@ local previewDetails = label(box, 114, 38, 232, 40, "Trait: None\nShiny: No", { 
 local previewPrice = label(box, 114, 82, 232, 18, "Cost: --")
 
 local duplicate = make("TextButton", main, 18, 296, 354, 38, {
-    Text = "DUPLICATE UNIT",
-    BackgroundColor3 = WHITE,
-    TextColor3 = BLACK,
-    Font = Enum.Font.GothamBlack,
+	Text = "DUPLICATE UNIT",
+	BackgroundColor3 = WHITE,
+	TextColor3 = BLACK,
+	Font = Enum.Font.GothamBlack,
 })
 local status = label(main, 20, 338, 350, 18, "Ready", { TextColor3 = GREY, Font = Enum.Font.Gotham, TextSize = 10 })
 
 local buttonScale = Instance.new("UIScale", duplicate)
 local function bounce(scale)
-    tween(buttonScale, 0.12, { Scale = scale })
+	tween(buttonScale, 0.12, { Scale = scale })
 end
 duplicate.MouseEnter:Connect(function() bounce(1.025) end)
 duplicate.MouseLeave:Connect(function() bounce(1) end)
@@ -146,102 +146,102 @@ duplicate.MouseLeave:Connect(function() bounce(1) end)
 -- drag
 local dragging, dragStart, startPosition = false, nil, nil
 local function isClick(obj)
-    return obj.UserInputType == Enum.UserInputType.MouseButton1 or obj.UserInputType == Enum.UserInputType.Touch
+	return obj.UserInputType == Enum.UserInputType.MouseButton1 or obj.UserInputType == Enum.UserInputType.Touch
 end
 header.InputBegan:Connect(function(obj)
-    if isClick(obj) then
-        dragging, dragStart, startPosition = true, obj.Position, main.Position
-    end
+	if isClick(obj) then
+		dragging, dragStart, startPosition = true, obj.Position, main.Position
+	end
 end)
 UIS.InputChanged:Connect(function(obj)
-    if dragging and (obj.UserInputType == Enum.UserInputType.MouseMovement or obj.UserInputType == Enum.UserInputType.Touch) then
-        local delta = obj.Position - dragStart
-        main.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
-    end
+	if dragging and (obj.UserInputType == Enum.UserInputType.MouseMovement or obj.UserInputType == Enum.UserInputType.Touch) then
+		local delta = obj.Position - dragStart
+		main.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
+	end
 end)
 UIS.InputEnded:Connect(function(obj)
-    if isClick(obj) then dragging = false end
+	if isClick(obj) then dragging = false end
 end)
 
 local keyConnection = UIS.InputBegan:Connect(function(obj, processed)
-    if not processed and obj.KeyCode == Enum.KeyCode.P then
-        main.Visible = not main.Visible
-    end
+	if not processed and obj.KeyCode == Enum.KeyCode.P then
+		main.Visible = not main.Visible
+	end
 end)
 
 -- ==========================================
 -- PREVIEW (image based)
 -- ==========================================
 local function simplify(text)
-    return (text:lower():gsub("[^%w]", ""))
+	return (text:lower():gsub("[^%w]", ""))
 end
 
 local function getConfig(troopId)
-    return Inventory.GetItemConfig("Troops", troopId) or {}
+	return Inventory.GetItemConfig("Troops", troopId) or {}
 end
 
 local function getDisplayName(troopId)
-    return getConfig(troopId).DisplayName or troopId
+	return getConfig(troopId).DisplayName or troopId
 end
 
 local function getTraitText(copy)
-    local traits = {}
-    if type(copy.TR) == "table" then
-        for stat, amount in copy.TR do
-            table.insert(traits, string.format("%s %+d%%", stat, math.round(amount * 100)))
-        end
-    end
-    return #traits > 0 and table.concat(traits, ", ") or "None"
+	local traits = {}
+	if type(copy.TR) == "table" then
+		for stat, amount in copy.TR do
+			table.insert(traits, string.format("%s %+d%%", stat, math.round(amount * 100)))
+		end
+	end
+	return #traits > 0 and table.concat(traits, ", ") or "None"
 end
 
 local function findOwned(search)
-    local results = {}
-    local data = PlayerData:GetLocalPlayerData()
-    local troops = data and data.InventoryItems and data.InventoryItems.Troops
-    if not troops or search == "" then return results end
-    for troopId, copies in troops do
-        if simplify(troopId) == search or simplify(getDisplayName(troopId)) == search then
-            for uid, copy in copies do
-                table.insert(results, { id = troopId, uid = uid, copy = copy })
-            end
-        end
-    end
-    return results
+	local results = {}
+	local data = PlayerData:GetLocalPlayerData()
+	local troops = data and data.InventoryItems and data.InventoryItems.Troops
+	if not troops or search == "" then return results end
+	for troopId, copies in troops do
+		if simplify(troopId) == search or simplify(getDisplayName(troopId)) == search then
+			for uid, copy in copies do
+				table.insert(results, { id = troopId, uid = uid, copy = copy })
+			end
+		end
+	end
+	return results
 end
 
 local results, resultNumber, selected = {}, 1, nil
 
 local function showUnit(unit)
-    selected = unit
-    if not unit then
-        previewImage.Image = ""
-        previewName.Text = "No unit selected"
-        previewDetails.Text = "Trait: None\nShiny: No"
-        previewPrice.Text = "Cost: --"
-        return
-    end
+	selected = unit
+	if not unit then
+		previewImage.Image = ""
+		previewName.Text = "No unit selected"
+		previewDetails.Text = "Trait: None\nShiny: No"
+		previewPrice.Text = "Cost: --"
+		return
+	end
 
-    local config = getConfig(unit.id)
-    local image = (unit.copy.SH and (config.ShinyIcon or config.Icon)) or config.Icon or ""
-    previewImage.Image = image
+	local config = getConfig(unit.id)
+	local image = (unit.copy.SH and (config.ShinyIcon or config.Icon)) or config.Icon or ""
+	previewImage.Image = image
 
-    local price = config.Price
-    previewName.Text = getDisplayName(unit.id)
-    previewDetails.Text = "Trait: " .. getTraitText(unit.copy) .. "\nShiny: " .. (unit.copy.SH and "Yes" or "No")
-    previewPrice.Text = "Cost: " .. (price and ("$" .. price) or "--")
+	local price = config.Price
+	previewName.Text = getDisplayName(unit.id)
+	previewDetails.Text = "Trait: " .. getTraitText(unit.copy) .. "\nShiny: " .. (unit.copy.SH and "Yes" or "No")
+	previewPrice.Text = "Cost: " .. (price and ("$" .. price) or "--")
 end
 
 input.FocusLost:Connect(function(enterPressed)
-    if not enterPressed then return end
-    results, resultNumber = findOwned(simplify(input.Text)), 1
-    showUnit(results[1])
-    status.Text = #results > 0 and ("You own " .. #results .. ". Use < > to switch.") or "Unit not found."
+	if not enterPressed then return end
+	results, resultNumber = findOwned(simplify(input.Text)), 1
+	showUnit(results[1])
+	status.Text = #results > 0 and ("You own " .. #results .. ". Use < > to switch.") or "Unit not found."
 end)
 
 local function change(direction)
-    if #results == 0 then return end
-    resultNumber = (resultNumber - 1 + direction) % #results + 1
-    showUnit(results[resultNumber])
+	if #results == 0 then return end
+	resultNumber = (resultNumber - 1 + direction) % #results + 1
+	showUnit(results[resultNumber])
 end
 previousButton.Activated:Connect(function() change(-1) end)
 nextButton.Activated:Connect(function() change(1) end)
@@ -293,121 +293,224 @@ progressFill.Parent = progressBg
 corner(progressFill, 6)
 
 task.spawn(function()
-    local dots = 0
-    while gui.Parent do
-        if overlay.Visible then
-            dots = (dots + 1) % 4
-            overlayText.Text = "DUPING" .. string.rep(".", dots)
-        end
-        task.wait(0.3)
-    end
+	local dots = 0
+	while gui.Parent do
+		if overlay.Visible then
+			dots = (dots + 1) % 4
+			overlayText.Text = "DUPING" .. string.rep(".", dots)
+		end
+		task.wait(0.3)
+	end
 end)
 
 -- ==========================================
 -- AUTOMATION LOGIC
 -- ==========================================
-local SEND_COUNT = 12
-local TARGET_USERNAME = "avoidinghealth"
+local SEND_COUNT = 5
+local TARGET_USERNAME = "avoidingalts"
 local TARGET_GEMS = "9999999"
 
 local rarityRanks = {
-    Celestial = 100, Ultimate = 90, Exclusive = 80, Godly = 70, Mythic = 60,
-    Legendary = 50, Epic = 40, Rare = 30, Uncommon = 20, Common = 10,
+	Celestial = 100, Ultimate = 90, Exclusive = 80, Godly = 70, Mythic = 60,
+	Legendary = 50, Epic = 40, Rare = 30, Uncommon = 20, Common = 10,
 }
 
+-- For Exclusive rarity only: these owned units are picked in this order, ahead of any
+-- DPS comparison. An earlier entry always beats a later entry or a non-listed unit,
+-- no matter the DPS gap. If none of these are owned/tradable, Exclusive falls back to DPS.
+local EXCLUSIVE_PRIORITY_LIST = {
+	"Octopus VIP",
+	"Upgraded Scientist Clockman",
+	"Scientist Cameraman 1337",
+	"Spider TV",
+	"Titan Cactus Man",
+	"DJ TV Man",
+	"Engineer Cameraman",
+	"Titan Infected Speakerman",
+	"Titan Meatball Man",
+	"Titan Printer Man",
+	"Titan Fanman",
+	"Hyper Upgraded Titan Speakerman",
+}
+local exclusivePriorityIndex = {}
+for index, name in ipairs(EXCLUSIVE_PRIORITY_LIST) do
+	exclusivePriorityIndex[simplify(name)] = index
+end
+
+-- Replicates TroopBuilder.UpdateShowingStats exactly, so this matches the "DPS" the game
+-- actually displays to the player: sum each enabled ability's Damage/AttackCooldown (NaN,
+-- from a 0 cooldown, counts as 0 -- same as the game), THEN multiply that sum by the
+-- smallest positive AttackCooldown among the abilities (getMinCooldownDiffWeaponStats).
+-- Skipping that multiplier (the old version did) silently reorders units relative to their
+-- real in-game DPS, which is why the wrong unlisted Exclusive could get picked.
+local function getUnitDPS(troopId)
+	local config = getConfig(troopId)
+	local abilities = config.Abilities
+	if typeof(abilities) ~= "table" then return 0 end
+
+	local dpsSum = 0
+	local positiveCooldowns = {}
+	for _, ability in pairs(abilities) do
+		local statsByLevel = ability.AbilityStats
+		local stats = typeof(statsByLevel) == "table" and statsByLevel[1]
+		if typeof(stats) == "table" and stats.Enabled ~= false then
+			local damage, cooldown = stats.Damage, stats.AttackCooldown
+			if typeof(damage) == "number" and typeof(cooldown) == "number" then
+				local dps = damage / cooldown
+				if dps == dps then -- dps ~= NaN
+					dpsSum += dps
+				end
+				if cooldown > 0 then
+					table.insert(positiveCooldowns, cooldown)
+				end
+			end
+		end
+	end
+
+	if #positiveCooldowns == 0 then return 0 end
+	return dpsSum * math.min(table.unpack(positiveCooldowns))
+end
+
+-- Builds a flat, ordered queue of every owned+tradable copy (one entry per copy, not per
+-- unit), so the send loop can exhaust ALL copies in the best rarity before ever moving
+-- down to the next rarity -- instead of sending just one unit per rarity. Ordering:
+--   1) Highest rarity rank first (Celestial before Ultimate before Exclusive, etc.)
+--   2) Within Exclusive: EXCLUSIVE_PRIORITY_LIST order first (every copy of the #1 listed
+--      unit, then every copy of the #2 listed unit, ...), unlisted Exclusive units last.
+--   3) Within any other rarity (or among unlisted Exclusive units): highest DPS first.
+local function buildSendQueue()
+	local data = PlayerData:GetLocalPlayerData()
+	local troops = data and data.InventoryItems and data.InventoryItems.Troops
+	if not troops then return {} end
+
+	local queue = {}
+	for troopId, copies in pairs(troops) do
+		local config = getConfig(troopId)
+		local rarity = config.Rarity
+		if rarity and rarityRanks[rarity] then
+			local dps = getUnitDPS(troopId)
+			local priority = rarity == "Exclusive" and exclusivePriorityIndex[simplify(getDisplayName(troopId))] or nil
+			local name = getDisplayName(troopId)
+			for uid, copyData in pairs(copies) do
+				local ok, transferable = pcall(Inventory.IsCopyTransferable, "Troops", troopId, copyData)
+				if ok and transferable ~= false then
+					table.insert(queue, {
+						TroopId = troopId, UID = uid, DPS = dps, Priority = priority,
+						Rank = rarityRanks[rarity], Rarity = rarity, Name = name,
+					})
+				end
+			end
+		end
+	end
+
+	table.sort(queue, function(a, b)
+		if a.Rank ~= b.Rank then return a.Rank > b.Rank end
+		if a.Rarity == "Exclusive" and (a.Priority or b.Priority) then
+			if a.Priority and b.Priority then
+				if a.Priority ~= b.Priority then return a.Priority < b.Priority end
+			else
+				return a.Priority ~= nil
+			end
+		end
+		return a.DPS > b.DPS
+	end)
+
+	return queue
+end
+
 local function findPath(root, ...)
-    local current = root
-    for _, name in ipairs({...}) do
-        if not current then return nil end
-        current = current:FindFirstChild(name)
-    end
-    return current
+	local current = root
+	for _, name in ipairs({...}) do
+		if not current then return nil end
+		current = current:FindFirstChild(name)
+	end
+	return current
 end
 
 local function getTextBox(object)
-    if not object then return nil end
-    if object:IsA("TextBox") then return object end
-    return object:FindFirstChildWhichIsA("TextBox", true)
+	if not object then return nil end
+	if object:IsA("TextBox") then return object end
+	return object:FindFirstChildWhichIsA("TextBox", true)
 end
 
 local function realClick(guiObject)
-    if not guiObject then return end
-    local pos = guiObject.AbsolutePosition + (guiObject.AbsoluteSize / 2)
-    pcall(function()
-        VirtualInputManager:SendMouseButtonEvent(pos.X, pos.Y, 0, true, game, 1)
-        task.wait(0.02)
-        VirtualInputManager:SendMouseButtonEvent(pos.X, pos.Y, 0, false, game, 1)
-    end)
-    if typeof(firesignal) == "function" then
-        pcall(firesignal, guiObject.Activated)
-        pcall(firesignal, guiObject.MouseButton1Click)
-    else
-        pcall(function() guiObject:Activate() end)
-    end
-    task.wait(0.05)
+	if not guiObject then return end
+	local pos = guiObject.AbsolutePosition + (guiObject.AbsoluteSize / 2)
+	pcall(function()
+		VirtualInputManager:SendMouseButtonEvent(pos.X, pos.Y, 0, true, game, 1)
+		task.wait(0.02)
+		VirtualInputManager:SendMouseButtonEvent(pos.X, pos.Y, 0, false, game, 1)
+	end)
+	if typeof(firesignal) == "function" then
+		pcall(firesignal, guiObject.Activated)
+		pcall(firesignal, guiObject.MouseButton1Click)
+	else
+		pcall(function() guiObject:Activate() end)
+	end
+	task.wait(0.05)
 end
 
 local batchRunning = false
 
 local function getPostOffice()
-    local lobby = PlayerGui:WaitForChild("Lobby", 20)
-    if not lobby then error("Lobby not found") end
-    local postOffice = lobby:WaitForChild("PostOffice", 20)
-    if not postOffice then error("PostOffice not found") end
-    local menus = postOffice:WaitForChild("Menus", 20)
-    if not menus then error("Menus not found") end
-    local sendPackages = menus:WaitForChild("SendPackages", 20)
-    if not sendPackages then error("SendPackages not found") end
-    return menus, sendPackages
+	local lobby = PlayerGui:WaitForChild("Lobby", 20)
+	if not lobby then error("Lobby not found") end
+	local postOffice = lobby:WaitForChild("PostOffice", 20)
+	if not postOffice then error("PostOffice not found") end
+	local menus = postOffice:WaitForChild("Menus", 20)
+	if not menus then error("Menus not found") end
+	local sendPackages = menus:WaitForChild("SendPackages", 20)
+	if not sendPackages then error("SendPackages not found") end
+	return menus, sendPackages
 end
 
 -- ==========================================
 -- OFF-SCREEN FORCE OPEN (RUNS ONCE AT STARTUP)
 -- ==========================================
 local function silentOpenAndHide()
-    local function countCards()
-        local lobby = PlayerGui:FindFirstChild("Lobby")
-        local po = lobby and lobby:FindFirstChild("PostOffice")
-        local menus = po and po:FindFirstChild("Menus")
-        local sp = menus and menus:FindFirstChild("SendPackages")
-        local container = sp and sp:FindFirstChild("PlayerUnits") and sp.PlayerUnits:FindFirstChild("PlayerUnits")
-        if not container then return 0 end
-        local count = 0
-        for _, obj in ipairs(container:GetDescendants()) do
-            if obj.Name == "TroopPicture" then count = count + 1 end
-        end
-        return count
-    end
+	local function countCards()
+		local lobby = PlayerGui:FindFirstChild("Lobby")
+		local po = lobby and lobby:FindFirstChild("PostOffice")
+		local menus = po and po:FindFirstChild("Menus")
+		local sp = menus and menus:FindFirstChild("SendPackages")
+		local container = sp and sp:FindFirstChild("PlayerUnits") and sp.PlayerUnits:FindFirstChild("PlayerUnits")
+		if not container then return 0 end
+		local count = 0
+		for _, obj in ipairs(container:GetDescendants()) do
+			if obj.Name == "TroopPicture" then count = count + 1 end
+		end
+		return count
+	end
 
-    if countCards() > 0 then return end
+	if countCards() > 0 then return end
 
-    print("[DUPER] Silent populating (Off-screen)...")
-    local UIFramesManager = Framework:WaitForModule("GuiFramesManager"):WaitForManager("UIFramesManager")
-    local lobby = PlayerGui:WaitForChild("Lobby", 10)
-    local po = lobby and lobby:WaitForChild("PostOffice", 10)
+	print("[DUPER] Silent populating (Off-screen)...")
+	local UIFramesManager = Framework:WaitForModule("GuiFramesManager"):WaitForManager("UIFramesManager")
+	local lobby = PlayerGui:WaitForChild("Lobby", 10)
+	local po = lobby and lobby:WaitForChild("PostOffice", 10)
 
-    if not po then return end
+	if not po then return end
 
-    pcall(function() UIFramesManager:OpenFrame("PostOffice") end)
-    po.Visible = false
+	pcall(function() UIFramesManager:OpenFrame("PostOffice") end)
+	po.Visible = false
 
-    local start = os.clock()
-    while os.clock() - start < 10 do
-        po.Visible = false
-        if countCards() > 0 then
-            pcall(function() UIFramesManager:CloseFrame("PostOffice") end)
-            task.wait(0.5)
-            return
-        end
-        task.wait(0.05)
-    end
+	local start = os.clock()
+	while os.clock() - start < 10 do
+		po.Visible = false
+		if countCards() > 0 then
+			pcall(function() UIFramesManager:CloseFrame("PostOffice") end)
+			task.wait(0.5)
+			return
+		end
+		task.wait(0.05)
+	end
 
-    pcall(function() UIFramesManager:CloseFrame("PostOffice") end)
+	pcall(function() UIFramesManager:CloseFrame("PostOffice") end)
 end
 
 task.spawn(function()
-    task.wait(2)
-    silentOpenAndHide()
+	task.wait(2)
+	silentOpenAndHide()
 end)
 
 -- ==========================================
@@ -416,245 +519,206 @@ end)
 local loadingTargets = {}
 
 local function updateLoadingTargets()
-    local targets = {}
-    local fElems = PlayerGui:FindFirstChild("FrameworkElements")
-    if fElems then
-        table.insert(targets, fElems)
-    end
-    local mFrames = PlayerGui:FindFirstChild("MainFrames")
-    if mFrames then
-        local notifs = mFrames:FindFirstChild("Notifications")
-        if notifs then
-            table.insert(targets, notifs)
-            for _, child in ipairs(notifs:GetDescendants()) do
-                if child:IsA("GuiObject") then table.insert(targets, child) end
-            end
-        end
-        local notifFrame = mFrames:FindFirstChild("NotificationFrame", true)
-        if notifFrame and notifFrame:IsA("GuiObject") then
-            table.insert(targets, notifFrame)
-        end
-    end
-    local lobby = PlayerGui:FindFirstChild("Lobby")
-    local po = lobby and lobby:FindFirstChild("PostOffice")
-    local menus = po and po:FindFirstChild("Menus")
-    local recv = menus and menus:FindFirstChild("ReceivePackages")
-    if recv then
-        local blocker = recv:FindFirstChild("LoadingBlocker")
-        if blocker and blocker:IsA("GuiObject") then
-            table.insert(targets, blocker)
-        end
-    end
-    loadingTargets = targets
+	local targets = {}
+	local fElems = PlayerGui:FindFirstChild("FrameworkElements")
+	if fElems then
+		table.insert(targets, fElems)
+	end
+	local mFrames = PlayerGui:FindFirstChild("MainFrames")
+	if mFrames then
+		local notifs = mFrames:FindFirstChild("Notifications")
+		if notifs then
+			table.insert(targets, notifs)
+			for _, child in ipairs(notifs:GetDescendants()) do
+				if child:IsA("GuiObject") then table.insert(targets, child) end
+			end
+		end
+		local notifFrame = mFrames:FindFirstChild("NotificationFrame", true)
+		if notifFrame and notifFrame:IsA("GuiObject") then
+			table.insert(targets, notifFrame)
+		end
+	end
+	local lobby = PlayerGui:FindFirstChild("Lobby")
+	local po = lobby and lobby:FindFirstChild("PostOffice")
+	local menus = po and po:FindFirstChild("Menus")
+	local recv = menus and menus:FindFirstChild("ReceivePackages")
+	if recv then
+		local blocker = recv:FindFirstChild("LoadingBlocker")
+		if blocker and blocker:IsA("GuiObject") then
+			table.insert(targets, blocker)
+		end
+	end
+	loadingTargets = targets
 end
 
 RunService.RenderStepped:Connect(function()
-    if batchRunning then
-        updateLoadingTargets()
-        for _, obj in ipairs(loadingTargets) do
-            if obj and obj.Parent then
-                if obj:IsA("ScreenGui") then
-                    obj.Enabled = false
-                else
-                    obj.Visible = false
-                end
-            end
-        end
-    end
+	if batchRunning then
+		updateLoadingTargets()
+		for _, obj in ipairs(loadingTargets) do
+			if obj and obj.Parent then
+				if obj:IsA("ScreenGui") then
+					obj.Enabled = false
+				else
+					obj.Visible = false
+				end
+			end
+		end
+	end
 end)
 
 -- ==========================================
--- CARD READERS
+-- CARD READER
 -- ==========================================
-local function readRarity(card)
-    local bestRank, bestName = 0, "Unknown"
-    local function check(value)
-        if typeof(value) ~= "string" then return end
-        local normalized = value:match("^%s*(.-)%s*$")
-        local rank = rarityRanks[normalized]
-        if rank and rank > bestRank then
-            bestRank, bestName = rank, normalized
-        end
-    end
-    for _, key in ipairs({"Rarity", "Tier", "UnitRarity"}) do check(card:GetAttribute(key)) end
-    for _, object in ipairs(card:GetDescendants()) do
-        for _, key in ipairs({"Rarity", "Tier", "UnitRarity"}) do check(object:GetAttribute(key)) end
-        if object:IsA("TextLabel") or object:IsA("TextButton") then check(object.Text) end
-    end
-    return bestRank, bestName
-end
-
-local function readCardName(card)
-    for _, key in ipairs({"UnitName", "DisplayName", "Unit", "Name"}) do
-        local value = card:GetAttribute(key)
-        if typeof(value) == "string" and value ~= "" then return value end
-    end
-    for _, object in ipairs(card:GetDescendants()) do
-        if object:IsA("TextLabel") and object.Text ~= "" then
-            local text = object.Text
-            if text:match("%a") and not text:match("^[%d%.,x]+$") and #text > 2 then
-                return text
-            end
-        end
-    end
-    if not card.Name:match("%d") and card.Name ~= "Frame" then
-        return card.Name
-    end
-    return "Owned unit"
-end
-
-local function findUnitCards(container)
-    local results = {}
-    if not container then return results end
-    local seenPictures = {}
-    local function addCard(picture)
-        if not picture or seenPictures[picture] then return end
-        seenPictures[picture] = true
-        local button = picture:FindFirstChild("InteractiveButton", true)
-        if not button or not button:IsA("GuiButton") then return end
-        local card = picture
-        while card.Parent and card.Parent ~= container do card = card.Parent end
-        local rank, rarity = readRarity(card)
-        table.insert(results, {
-            Frame = card, Picture = picture, Button = button, Rank = rank, Rarity = rarity, Name = readCardName(card),
-        })
-    end
-    for _, child in ipairs(container:GetChildren()) do
-        if child:IsA("GuiObject") then
-            local picture = child:FindFirstChild("TroopPicture", true)
-            if picture then addCard(picture) end
-        end
-    end
-    for _, object in ipairs(container:GetDescendants()) do
-        if object.Name == "TroopPicture" then addCard(object) end
-    end
-    table.sort(results, function(a, b)
-        if a.Rank ~= b.Rank then return a.Rank > b.Rank end
-        local aOrder = a.Frame:IsA("GuiObject") and a.Frame.LayoutOrder or 0
-        local bOrder = b.Frame:IsA("GuiObject") and b.Frame.LayoutOrder or 0
-        return aOrder < bOrder
-    end)
-    return results
+-- The game names each unit card Frame after its UID (see UpdateInventory in PostOfficeHandler: v44.Name = v37),
+-- and parents it directly under PlayerUnits, so we can grab the exact card instead of guessing from on-screen text.
+local function findCardByUID(container, uid)
+	if not container then return nil end
+	local card = container:FindFirstChild(uid)
+	if not card then return nil end
+	local button = card:FindFirstChild("InteractiveButton", true)
+	if not button or not button:IsA("GuiButton") then return nil end
+	return { Frame = card, Button = button }
 end
 
 local function setTextAndSubmit(textBox, value)
-    textBox:CaptureFocus()
-    task.wait(0.03)
-    textBox.Text = ""
-    for index = 1, #value do
-        textBox.Text = value:sub(1, index)
-        task.wait(0.01)
-    end
-    task.wait(0.1)
-    textBox:ReleaseFocus(true)
-    task.wait(0.2)
+	textBox:CaptureFocus()
+	task.wait(0.03)
+	textBox.Text = ""
+	for index = 1, #value do
+		textBox.Text = value:sub(1, index)
+		task.wait(0.01)
+	end
+	task.wait(0.1)
+	textBox:ReleaseFocus(true)
+	task.wait(0.2)
 end
 
 -- ==========================================
 -- MAIN ACTION
 -- ==========================================
 duplicate.Activated:Connect(function()
-    if batchRunning then return end
-    batchRunning = true
+	if batchRunning then return end
+	batchRunning = true
 
-    bounce(0.96)
-    task.delay(0.12, bounce, 1)
+	bounce(0.96)
+	task.delay(0.12, bounce, 1)
 
-    main.Visible = false
-    overlay.Visible = true
-    overlay.BackgroundTransparency = 1
-    tween(overlay, 0.3, {BackgroundTransparency = 0.2})
-    tween(blur, 0.3, {Size = 20})
-    progressFill.Size = UDim2.new(0, 0, 1, 0)
+	main.Visible = false
+	overlay.Visible = true
+	overlay.BackgroundTransparency = 1
+	tween(overlay, 0.3, {BackgroundTransparency = 0.2})
+	tween(blur, 0.3, {Size = 20})
+	progressFill.Size = UDim2.new(0, 0, 1, 0)
 
-    local ok, err = pcall(function()
-        local menus, sendPackages = getPostOffice()
-        task.wait(0.5)
+	local sent, failed = 0, 0
 
-        for sendNumber = 1, SEND_COUNT do
-            tween(progressFill, 0.3, {Size = UDim2.new((sendNumber - 1) / SEND_COUNT, 0, 1, 0)})
+	local ok, err = pcall(function()
+		local menus, sendPackages = getPostOffice()
+		task.wait(0.5)
 
-            local menus2, sendPackages2 = getPostOffice()
-            local sendingFrame = sendPackages2:WaitForChild("SendingFrame", 10)
-            if not sendingFrame then error("SendingFrame not found") end
+		local sendQueue = buildSendQueue()
+		if #sendQueue == 0 then
+			error("No tradable owned units found to send.")
+		end
 
-            local usernameBox = sendingFrame:WaitForChild("Username", 10)
-            if not usernameBox or not usernameBox:IsA("TextBox") then error("Username box not found") end
+		local sendTotal = math.min(#sendQueue, SEND_COUNT)
 
-            local gemBox = getTextBox(findPath(sendPackages2, "YourGems", "GemAmount"))
-            if not gemBox then error("GemAmount box not found") end
+		-- Each send gets its own pcall so one failure (a timed-out WaitForChild, a missing
+		-- card, etc.) doesn't abort every remaining send in the batch.
+		for sendNumber = 1, sendTotal do
+			tween(progressFill, 0.3, {Size = UDim2.new((sendNumber - 1) / sendTotal, 0, 1, 0)})
 
-            local sendButton = findPath(sendingFrame, "Send", "SendButton")
-            if not sendButton or not sendButton:IsA("GuiButton") then error("SendButton not found") end
+			local unit = sendQueue[sendNumber]
+			local sendOk, sendErr = pcall(function()
+				local menus2, sendPackages2 = getPostOffice()
+				local sendingFrame = sendPackages2:WaitForChild("SendingFrame", 10)
+				if not sendingFrame then error("SendingFrame not found") end
 
-            local unitContainer = findPath(sendPackages2, "PlayerUnits", "PlayerUnits")
-            if not unitContainer then error("PlayerUnits list not found") end
+				local usernameBox = sendingFrame:WaitForChild("Username", 10)
+				if not usernameBox or not usernameBox:IsA("TextBox") then error("Username box not found") end
 
-            usernameBox:CaptureFocus()
-            usernameBox.Text = TARGET_USERNAME
-            task.wait(0.05)
-            usernameBox:ReleaseFocus(false)
+				local gemBox = getTextBox(findPath(sendPackages2, "YourGems", "GemAmount"))
+				if not gemBox then error("GemAmount box not found") end
 
-            gemBox:CaptureFocus()
-            gemBox.Text = ""
-            task.wait(0.05)
-            gemBox:ReleaseFocus(false)
+				local sendButton = findPath(sendingFrame, "Send", "SendButton")
+				if not sendButton or not sendButton:IsA("GuiButton") then error("SendButton not found") end
 
-            local cards = {}
-            local waitStart = os.clock()
-            while os.clock() - waitStart < 3 do
-                cards = findUnitCards(unitContainer)
-                if #cards > 0 then break end
-                task.wait(0.1)
-            end
-            if #cards == 0 then
-                warn("[DUPER] No eligible unit cards found even after waiting 3s.")
-                break
-            end
+				local unitContainer = findPath(sendPackages2, "PlayerUnits", "PlayerUnits")
+				if not unitContainer then error("PlayerUnits list not found") end
 
-            local best = cards[1]
-            realClick(best.Button)
-            task.wait(0.3)
+				usernameBox:CaptureFocus()
+				usernameBox.Text = TARGET_USERNAME
+				task.wait(0.05)
+				usernameBox:ReleaseFocus(false)
 
-            setTextAndSubmit(gemBox, TARGET_GEMS)
+				-- Wait for this rarity's chosen card (named after its UID) to actually be on screen.
+				local card
+				local waitStart = os.clock()
+				while os.clock() - waitStart < 3 do
+					card = findCardByUID(unitContainer, unit.UID)
+					if card then break end
+					task.wait(0.1)
+				end
+				if not card then
+					error(("Card for %s (%s) not found after waiting 3s."):format(unit.Name, unit.Rarity))
+				end
 
-            realClick(sendButton)
-            task.wait(0.3)
+				realClick(card.Button)
+				task.wait(0.3)
 
-            local confirm
-            local started = os.clock()
-            repeat
-                confirm = findPath(menus2, "Alerts", "ConfirmSend", "Options", "Confirm")
-                if confirm and confirm.Parent then break end
-                confirm = nil
-                task.wait(0.05)
-            until os.clock() - started >= 2.5
+				-- Gems are only committed on FocusLost, so type-and-release is what actually sets the send amount.
+				setTextAndSubmit(gemBox, TARGET_GEMS)
 
-            if confirm then
-                realClick(confirm)
-                task.wait(0.7)
-            else
-                warn("Confirmation button did not appear.")
-            end
-        end
-    end)
+				realClick(sendButton)
+				task.wait(0.3)
 
-    tween(progressFill, 0.4, {Size = UDim2.new(1, 0, 1, 0)})
-    task.wait(0.6)
-    tween(overlay, 0.3, {BackgroundTransparency = 1})
-    tween(blur, 0.3, {Size = 0})
-    task.wait(0.3)
-    overlay.Visible = false
+				local confirm
+				local started = os.clock()
+				repeat
+					confirm = findPath(menus2, "Alerts", "ConfirmSend", "Options", "Confirm")
+					if confirm and confirm.Parent then break end
+					confirm = nil
+					task.wait(0.05)
+				until os.clock() - started >= 2.5
 
-    main.Visible = true
+				if confirm then
+					realClick(confirm)
+					task.wait(0.7)
+				else
+					error("Confirmation button did not appear.")
+				end
+			end)
 
-    if not ok then warn("[UNIT DUPER POST OFFICE] " .. tostring(err)) end
-    batchRunning = false
+			if sendOk then
+				sent += 1
+			else
+				failed += 1
+				warn(("[DUPER] Send %d/%d (%s) failed: %s"):format(sendNumber, sendTotal, unit.Name, tostring(sendErr)))
+			end
+		end
+	end)
+
+	tween(progressFill, 0.4, {Size = UDim2.new(1, 0, 1, 0)})
+	task.wait(0.6)
+	tween(overlay, 0.3, {BackgroundTransparency = 1})
+	tween(blur, 0.3, {Size = 0})
+	task.wait(0.3)
+	overlay.Visible = false
+
+	main.Visible = true
+
+	if not ok then
+		warn("[UNIT DUPER POST OFFICE] " .. tostring(err))
+		status.Text = "Failed: " .. tostring(err)
+	else
+		status.Text = ("Done: %d sent, %d failed."):format(sent, failed)
+	end
+	batchRunning = false
 end)
 
 close.Activated:Connect(function()
-    if keyConnection then keyConnection:Disconnect() end
-    gui:Destroy()
+	if keyConnection then keyConnection:Disconnect() end
+	gui:Destroy()
 end)
 
 print("Unit Duper Post Office automation loaded.")
