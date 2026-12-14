@@ -326,11 +326,15 @@ local EXCLUSIVE_PRIORITY_LIST = {
 	"Titan Cactus Man",
 	"DJ TV Man",
 	"Engineer Cameraman",
+	"Titan Forcefield Man",
 	"Titan Infected Speakerman",
 	"Titan Meatball Man",
 	"Titan Printer Man",
 	"Titan Fanman",
 	"Hyper Upgraded Titan Speakerman",
+	"Large Forcefield Cameraman",
+	"Titan Santa TV Man",
+	"Forcefield Cameraman",
 }
 local exclusivePriorityIndex = {}
 for index, name in ipairs(EXCLUSIVE_PRIORITY_LIST) do
