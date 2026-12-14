@@ -321,12 +321,12 @@ local rarityRanks = {
 local EXCLUSIVE_PRIORITY_LIST = {
 	"Octopus VIP",
 	"Upgraded Scientist Clockman",
-	"Scientist Cameraman 1337",
 	"Spider TV",
 	"Titan Cactus Man",
 	"DJ TV Man",
 	"Engineer Cameraman",
 	"Kingpin Titan Cameraman",
+	"Scientist Cameraman 1337",
 	"Titan Forcefield Man",
 	"Titan Infected Speakerman",
 	"Titan Meatball Man",
