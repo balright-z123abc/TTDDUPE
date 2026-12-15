@@ -344,11 +344,11 @@ local CELESTIAL_PRIORITY_LIST = {
 	"Puppet Master TV Man",
 	"Titan Colosseus Maximus",
 	"Omega Reactor Overlord",
+	"Titan Mafia Toilet",
 	"Executioner Speakerman",
 	"Plasma Titan Cameraman",
-	"Titan Watchman Of Doom",
 	"Summer Juggernaut",
-	"Titan Mafia Toilet",
+	"Titan Watchman Of Doom",
 }
 local celestialPriorityIndex = {}
 for index, name in ipairs(CELESTIAL_PRIORITY_LIST) do
