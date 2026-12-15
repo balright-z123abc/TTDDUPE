@@ -327,7 +327,8 @@ local EXCLUSIVE_PRIORITY_LIST = {
 	"Titan Chimney Man",
 	"Titan Santa TV Man",
 	"Forcefield Cameraman",
-	"Cyber Titan Cameraman"
+	"Cyber Titan Cameraman",
+	"Astro Boss Toilet",
 }
 local exclusivePriorityIndex = {}
 for index, name in ipairs(EXCLUSIVE_PRIORITY_LIST) do
