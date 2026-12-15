@@ -403,9 +403,6 @@ local GODLY_PRIORITY_LIST = {
 	"King Drillman",
 	"Titan Swat Cameraman",
 	"Gingerbread House",
-	"Love Blade Cameraman",
-	"Mafia Boss Cameraman",
-	"Sergeant Drillman",
 }
 local godlyPriorityIndex = {}
 for index, name in ipairs(GODLY_PRIORITY_LIST) do
